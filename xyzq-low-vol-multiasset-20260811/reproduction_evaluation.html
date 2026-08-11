@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本次复现评价</title><style>
+:root{--ink:#172033;--muted:#667085;--line:#d8dee9;--bg:#f5f7fb;--card:#fff;--good:#087a55;--warn:#b54708;--bad:#b42318;--blue:#175cd3}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 22px 56px} h1{font-size:28px;margin:0 0 8px} h2{font-size:19px;margin:28px 0 12px} p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px} .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px}
+.value{font-size:25px;font-weight:700} .good{color:var(--good)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--line)} th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap} th:first-child,td:first-child{text-align:left} th{background:#eef2f8;position:sticky;top:0}
+.table-wrap{overflow:auto;border-radius:10px} code{background:#eef2f8;padding:2px 5px;border-radius:4px} .note{border-left:4px solid var(--warn);padding:10px 14px;background:#fffaeb}
+.parameter-table th,.parameter-table td{text-align:left;white-space:normal;vertical-align:top;min-width:160px} .parameter-table th:first-child,.parameter-table td:first-child{min-width:145px} .parameter-table strong{color:var(--ink)}
+.evaluation{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;margin:14px 0;padding:18px;background:white;border:1px solid var(--line);border-radius:12px}
+.score{font-size:34px;font-weight:750;line-height:1} .score small{font-size:14px;color:var(--muted);font-weight:500} .bar{height:8px;background:#e4e7ec;border-radius:99px;margin-top:10px;overflow:hidden} .fill{height:100%;background:var(--blue);border-radius:99px}
+.verdict{font-size:16px;font-weight:700;margin-bottom:6px} .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px} .details div{padding:10px;background:#f8fafc;border-radius:8px;color:var(--muted)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:650;background:#eef4ff;color:#3538cd}
+svg{width:100%;height:auto;background:white;border:1px solid var(--line);border-radius:10px} a{color:var(--blue)}
+</style></head><body><main><h1>本次复现评价</h1><p>评价对象是当前 logic-matched 复现包。评分关注证据充分度与结论可信边界，不把数据齐备、逻辑一致和数值完全重合混为一谈。</p>
+<div class="grid"><div class="card"><div>九项平均分</div><div class="value">7.9/10</div></div><div class="card"><div>总体判断</div><div class="value" style="font-size:20px">逻辑复现良好</div></div><div class="card"><div>数值判断</div><div class="value warn" style="font-size:20px">部分匹配</div></div><div class="card"><div>最优先改进</div><div class="value" style="font-size:18px">原始收益序列</div></div></div>
+<div class="note"><strong>结论：</strong>这次复现已经达到可审计、可运行、逻辑一致的全链条复现标准，图30／表26也已经实现；尚未达到净值路径和全部绩效数字的完全复刻标准。主要限制是进攻型权益隐藏 Alpha、兴证原版久期信号及其他私有方法，而不是接口数据缺口或工程执行失败。</div>
+
+<section class="evaluation"><div><span class="badge">方向 1</span><div class="score">9.5<small>/10</small></div><div class="bar"><div class="fill" style="width:95%"></div></div><div>优秀</div></div>
+<div><div class="verdict">数据完整性｜复现所需数据已齐备，缺口不再构成限制。</div><div class="details"><div><strong>证据</strong><br>23/23 项在范围内输入按严格或已披露逻辑口径为 matched；本地审计缓存约 4,800 万行，覆盖 2006-03-31 至 2026-06-30；顶层 missing 与 data_blocked 均为 0，权益与久期严格方法 blocker 单独披露。</div><div><strong>对可信度的影响</strong><br>能够完整运行基础策略、进攻型权益、久期替代和最终增强组合，共核对 97 个公开指标；内部严格方法仍不能逐行验证。</div><div><strong>改进建议</strong><br>低票息指数的公开目标始于 2004-12，而当前统一数据合同始于 2006-03；若要严格复刻表 22，可单独向前补两年。</div></div></div></section>
+<section class="evaluation"><div><span class="badge">方向 2</span><div class="score">7.0<small>/10</small></div><div class="bar"><div class="fill" style="width:70%"></div></div><div>中等偏好</div></div>
+<div><div class="verdict">数据语义匹配度｜经济角色和信号方向匹配，但关键收益序列仍有显著代理基差。</div><div class="details"><div><strong>证据</strong><br>Wind 全 A、债券财富、人民币纳指和 ICE BofA 高收益 OAS 使用披露的逻辑代理；其中 CSI 全指代理期内年化约 7.02%，低于研报万得全 A 的 9.33%。</div><div><strong>对可信度的影响</strong><br>高权益暴露策略的年化收益和回撤系统性偏离；低波组合受影响较小，但不能把数据完整等同于原始口径完全一致。</div><div><strong>改进建议</strong><br>优先替换 Wind 全 A 与中债财富指数；这是提高数值匹配度最有效的改进，而不是扩大参数网格。</div></div></div></section>
+<section class="evaluation"><div><span class="badge">方向 3</span><div class="score">7.5<small>/10</small></div><div class="bar"><div class="fill" style="width:75%"></div></div><div>良好</div></div>
+<div><div class="verdict">方法与研报忠实度｜报告明确披露的公式已严格实现，未披露部分按批准口径做了逻辑等价复原。</div><div class="details"><div><strong>证据</strong><br>信用扩张、1000 日分位、三类战术信号、0.1 仓位调整、10/20/40/60 日动量、五资产风险预算和 Sigmoid α=10 均按报告实现；FX 映射函数、行业平滑、LPPLS 过滤器与协方差窗口属于推断项。</div><div><strong>对可信度的影响</strong><br>可以评价策略链条是否成立，但 LPPLS 相关输出应理解为逻辑匹配，而非作者私有算法的逐行复刻。</div><div><strong>改进建议</strong><br>若获得前序研报或作者代码，首先替换 LPPLS 置信度和 FX 权重函数，再冻结当前版本做差异归因。</div></div></div></section>
+<section class="evaluation"><div><span class="badge">方向 4</span><div class="score">8.0<small>/10</small></div><div class="bar"><div class="fill" style="width:80%"></div></div><div>良好</div></div>
+<div><div class="verdict">参数校准合理性｜校准边界清楚、顺序合理，但仍属于全样本内的指标对齐。</div><div class="details"><div><strong>证据</strong><br>共保留 39 个预声明候选：行业 20、锚定 8、LPPLS 窗口 3、信用阈值 3、风险预算窗口 5；按组件→锚定→尾部→多资产→风险预算顺序选择，α=10 未参与拟合。</div><div><strong>对可信度的影响</strong><br>显著降低了静默调参和下游指标反向污染风险；但全期目标表参与选择，无法把结果解释为严格样本外验证。</div><div><strong>改进建议</strong><br>增加 2014–2020 校准、2021–2026 验证的时序切分，并报告参数稳定区而非只报告单点最优值。</div></div></div></section>
+<section class="evaluation"><div><span class="badge">方向 5</span><div class="score">9.0<small>/10</small></div><div class="bar"><div class="fill" style="width:90%"></div></div><div>优秀</div></div>
+<div><div class="verdict">回测规范性｜关键的前视、换仓和约束问题均有显式处理。</div><div class="details"><div><strong>证据</strong><br>日频信号滞后一个交易日，月末信号下一交易日生效；双边费率 0.1%；股票 20 日收益跨年预热；ST、停牌、上市满一年和退市风险过滤均生效；组合权重和为 1。</div><div><strong>对可信度的影响</strong><br>回测曲线具备可重复解释的交易时序，避免了常见的同日信号收益和年度边界失真。</div><div><strong>改进建议</strong><br>宏观贷款使用历史修订值且基金代理存在净值发布时间差异；若用于交易研究，应增加真实发布日期与可成交时点测试。</div></div></div></section>
+<section class="evaluation"><div><span class="badge">方向 6</span><div class="score">6.5<small>/10</small></div><div class="bar"><div class="fill" style="width:65%"></div></div><div>部分匹配</div></div>
+<div><div class="verdict">数值复现效果｜低波和回撤类指标较好，高权益暴露与三维动态收益仍明显不足。</div><div class="details"><div><strong>证据</strong><br>97 项指标中 46 项 matched、51 项 outside_tolerance，匹配率 47.4%。低波股债为 5/6；进攻型权益为 1/4；最终增强组合为 2/6。</div><div><strong>对可信度的影响</strong><br>当前结果足以支持‘逻辑复现成功’，但不能表述为‘净值和绩效完全复刻’。</div><div><strong>改进建议</strong><br>先解决权益基准收益差，再分别对锚定回撤、行业信号和 LPPLS 事件日期做路径级对照。</div></div></div></section>
+<section class="evaluation"><div><span class="badge">方向 7</span><div class="score">7.5<small>/10</small></div><div class="bar"><div class="fill" style="width:75%"></div></div><div>良好</div></div>
+<div><div class="verdict">策略逻辑有效性｜主要增强机制呈现了报告预期方向，但增益幅度受到代理数据限制。</div><div class="details"><div><strong>证据</strong><br>锚定策略年化 12.48%，三维 Sigmoid 提升至 18.76%；低波股债年化 7.92%、最大回撤 -3.09%；低波多资产回撤 -2.29%，接近研报 -2.18%。</div><div><strong>对可信度的影响</strong><br>战术叠加、非线性映射和多资产分散在方向上成立，因此框架具有研究解释力。</div><div><strong>改进建议</strong><br>补充每个模块的边际贡献、事件期归因和交易成本前后差异，确认增强不是由少数年份驱动。</div></div></div></section>
+<section class="evaluation"><div><span class="badge">方向 8</span><div class="score">7.0<small>/10</small></div><div class="bar"><div class="fill" style="width:70%"></div></div><div>中等偏好</div></div>
+<div><div class="verdict">稳健性与敏感性｜候选结果完整保留，但还缺少正式的样本外与压力情景检验。</div><div class="details"><div><strong>证据</strong><br>贷款口径、FX 映射、行业 EMA/MinMax、LPPLS 窗口、信用阈值和协方差窗口均有候选记录；最终选择为行业 EMA10/40、LPPLS 40/60/120、信用分位 0.8、协方差 250 日。</div><div><strong>对可信度的影响</strong><br>可以追溯单一选择的由来，却尚不能证明换一个合理区间后结论仍稳定。</div><div><strong>改进建议</strong><br>增加参数热力图、滚动三年稳定性、交易费率 0–0.2%、代理序列替换和极端年份留一法。</div></div></div></section>
+<section class="evaluation"><div><span class="badge">方向 9</span><div class="score">9.5<small>/10</small></div><div class="bar"><div class="fill" style="width:95%"></div></div><div>优秀</div></div>
+<div><div class="verdict">工程可复现与审计性｜已形成可恢复、可验证、可追责的完整复现包。</div><div class="details"><div><strong>证据</strong><br>14 个基础年度分片、174 个月基金筛选、696 个股票组合截面和 1,798 只入选股票均保留 manifest、请求参数、行数、哈希和路径；久期、进攻型权益及图30组合阶段均可恢复。</div><div><strong>对可信度的影响</strong><br>他人可以从规格、数据审计、候选参数、曲线和指标逐层复查，也能跳过已完成分片恢复执行。</div><div><strong>改进建议</strong><br>可再增加单元测试和固定基准快照，以便未来依赖库升级后自动识别数值漂移。</div></div></div></section>
+
+<h2>综合总结：与原研报的差异及可信度判断</h2>
+<div class="grid"><div class="card"><div>研究框架可信度</div><div class="value good">8.0/10</div><p>核心机制有明确经济含义，风险与换手特征得到较强复现。</p></div><div class="card"><div>绩效数字可验证性</div><div class="value warn">5.0/10</div><p>收益指标大多未进入容差，关键私有口径仍不可独立核验。</p></div><div class="card"><div>实盘收益可迁移性</div><div class="value warn">5.0/10</div><p>适合作为配置框架参考，不宜直接把研报年化收益当作预期收益。</p></div></div>
+<h3>一、这次复现与原研报的主要差异</h3>
+<div class="table-wrap"><table><thead><tr><th>差异层面</th><th>原研报</th><th>本次复现</th><th>可能影响</th></tr></thead><tbody>
+<tr><td>权益收益基准</td><td>Wind 万得全 A</td><td>CSI 全指逻辑代理；期内年化约 7.02%，原报告基准为 9.33%</td><td>高权益仓位策略收益被系统性压低，回撤发生路径也改变</td></tr>
+<tr><td>债券与海外资产</td><td>中债财富、人民币纳指总收益等原始序列</td><td>部分使用基金复权净值代理</td><td>跟踪误差、费率、交易日历和净值发布时间产生基差</td></tr>
+<tr><td>信用利差</td><td>ICE BofA 美国高收益 OAS</td><td>FRED BAA10Y 逻辑代理</td><td>评级范围和 OAS 定义不同，极端分位触发日期可能错位</td></tr>
+<tr><td>LPPLS</td><td>作者未披露的拟合窗口、参数边界和置信度过滤</td><td>透明的多窗口趋势/曲率置信度代理，保留 0.3、0.2 和两个月规则</td><td>尾部信号日期和持续时间无法逐日完全一致</td></tr>
+<tr><td>未披露参数</td><td>FX 权重函数、行业平滑、协方差窗口等未完整公布</td><td>使用 39 个预声明候选进行分阶段有界校准</td><td>逻辑可追溯，但仍有全样本内校准和识别不唯一风险</td></tr>
+<tr><td>低票息历史</td><td>表 22 从 2004-12 开始</td><td>统一数据合同从 2006-03 开始</td><td>低票息指数年化收益的比较区间不完全相同</td></tr>
+<tr><td>久期轮动信号</td><td>兴证原始宏观预期、趋势过滤与 LPPLS 泡沫预警</td><td>保留 H11077/H11014 资产对，改用国泰海通宏观预期、资金面、交易结构三维信号</td><td>117 次切换接近替代研报 118 次，但年化收益 4.15% 低于兴证目标 5.47%，只能认定逻辑匹配</td></tr>
+<tr><td>进攻型战胜偏股基金策略</td><td>10 个股票因子、6 个基金因子、卡尔曼行业仓位 3.0；前序期年化 37.18%</td><td>基金与持仓为 RQData 时点数据；只实现公开的 5 个股票因子，基金因子按 4 组预声明口径比较</td><td>选定口径前序期年化约 15.09%，波动和回撤较接近，但 Alpha 未复现</td></tr>
+<tr><td>图30增强组合</td><td>权益与债券两端增强后年化 9.81%、卡玛 4.78</td><td>使用公开逻辑权益策略＋国泰海通久期替代，并重新计算多资产动量</td><td>年化约 6.54%、卡玛 2.44，组合链条完成，但“增强后跑赢”结论未复现</td></tr>
+</tbody></table></div>
+<h3>二、为什么有些数据和指标对不上</h3>
+<p>差异并不是平均分布的：年化波动率有 <strong>15/17</strong> 项 matched，年均双边换手有 <strong>12/14</strong> 项 matched，说明仓位尺度、信号切换频率和大部分风险暴露接近原研报；但年化收益仅 <strong>1/17</strong> 项 matched，说明差异主要来自底层收益路径和少量事件信号，而不是组合框架完全写错。</p>
+<ul>
+<li><strong>底层指数收益差异：</strong>锚定策略年化收益为 12.48%，低于研报 15.78%；其最大回撤为 -23.00%，也明显弱于研报 -14.88%。这一误差会继续传递到三维动态和中波组合。</li>
+<li><strong>私有信号无法逐日还原：</strong>三维 Sigmoid 年化为 18.76%，研报为 23.66%；尾部信号与行业信号的事件日期偏移会显著改变少数关键行情的收益。</li>
+<li><strong>低波结果更接近：</strong>低波多资产年化为 7.04%，研报为 7.93%，但最大回撤 -2.29% 与研报 -2.18% 接近。这表明分散化和风险约束较容易复现，超额收益增强部分较难复现。</li>
+<li><strong>最终增强未验证：</strong>进攻型权益在前序期年化约 15.09%，远低于研报 37.18%；最终增强组合年化 6.54%、卡玛 2.44，未达到研报 9.81% 和 4.78，也没有跑赢本次原低波组合。</li>
+<li><strong>比率指标会放大收益偏差：</strong>当波动率基本匹配而收益偏低时，收益风险比和 Calmar 会同步偏低，因此这些 outside_tolerance 并非彼此独立的多个错误。</li>
+</ul>
+<h3>三、原研报是否值得信任</h3>
+<div class="note"><strong>总体判断：值得“有条件信任”。</strong>研报的资产配置框架、风险约束、换仓机制和低波效果具有较强可信度；但精确到 15.78%、23.66%、37.18% 或最终 9.81% 等历史年化收益数字，目前只能视为作者私有数据与算法口径下的回测结果。尤其是最终增强收益未被公开信息独立验证，不能直接作为未来收益预期。</div>
+<p><strong>支持信任的证据：</strong>公式链条具有经济逻辑；波动率 13/14、换手率 11/13 能复现；低波组合的最大回撤较接近；所有明确披露的规则在统一时序和交易成本下仍能正常运行。</p>
+<p><strong>需要保留怀疑的原因：</strong>关键数据依赖 Wind 等私有口径；LPPLS 和若干映射函数披露不充分；多数收益率没有进入容差；参数选择使用了完整回测区间，研报也未提供独立样本外或实盘业绩证据。</p>
+<p><strong>合适的使用方式：</strong>可以信任其作为“中低波资产配置设计思路”和进一步研究的起点；使用时应自行重估收益假设，重点参考风险、回撤和仓位机制，不应机械照搬研报给出的历史收益率。</p>
+<p><a href="final_report.html">最终报告</a> · <a href="alignment_review.html">指标对齐</a> · <a href="factor_dashboard.html">因子面板</a></p></main></body></html>
